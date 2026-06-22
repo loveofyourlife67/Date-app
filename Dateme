@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quer sair comigo?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #6c757d;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        #btn-sim {
+            background-color: #ff477e;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 71, 126, 0.4);
+        }
+
+        #btn-sim:hover {
+            transform: scale(1.05);
+            background-color: #ff5c8a;
+        }
+
+        #btn-nao {
+            background-color: #e9ecef;
+            color: #495057;
+            position: absolute;
+            /* Define a posição inicial do botão Não dentro da div buttons */
+            left: 55%; 
+        }
+
+        /* Tela de Sucesso */
+        .hidden {
+            display: none !important;
+        }
+
+        .sucesso h2 {
+            color: #2a9d8f;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .heart {
+            font-size: 5rem;
+            color: #ff477e;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="card-pergunta">
+        <h1>Quer sair comigo? ☕</h1>
+        <p>Prometo que vai ser legal! Escolha uma opção:</p>
+        
+        <div class="buttons">
+            <button id="btn-sim">Sim!</button>
+            <button id="btn-nao">Não</button>
+        </div>
+    </div>
+
+    <div class="card sucesso hidden" id="card-sucesso">
+        <div class="heart">❤️</div>
+        <h2>Eba! É um encontro!</h2>
+        <p>Me manda um print dessa tela para combinarmos o horário e o lugar!</p>
+    </div>
+
+    <script>
+        const btnNao = document.getElementById('btn-nao');
+        const btnSim = document.getElementById('btn-sim');
+        const cardPergunta = document.getElementById('card-pergunta');
+        const cardSucesso = document.getElementById('card-sucesso');
+
+        // Função que move o botão para uma posição aleatória na tela
+        function desviar() {
+            // Calcula limites para o botão não sumir totalmente da tela
+            const larguraJanela = window.innerWidth - btnNao.offsetWidth;
+            const alturaJanela = window.innerHeight - btnNao.offsetHeight;
+
+            // Gera coordenadas aleatórias
+            const novoX = Math.random() * larguraJanela;
+            const novoY = Math.random() * alturaJanela;
+
+            // Altera o comportamento do botão para flutuar na tela toda
+            btnNao.style.position = 'fixed';
+            btnNao.style.left = novoX + 'px';
+            btnNao.style.top = novoY + 'px';
+        }
+
+        // Eventos para computadores (passar o mouse)
+        btnNao.addEventListener('mouseover', desviar);
+
+        // Eventos para celulares (tocar na tela)
+        btnNao.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Impede o clique padrão no mobile
+            desviar();
+        });
+
+        // Ação ao clicar no botão SIM
+        btnSim.addEventListener('click', () => {
+            cardPergunta.classList.add('hidden');
+            cardSucesso.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
